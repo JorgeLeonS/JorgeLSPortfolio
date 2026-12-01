@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Size-matched Arial fallback for Atkinson Hyperlegible Next (next/font has no metrics for it),
+   so paragraphs don't shift when the web font arrives. Computed from the font files. */
+@font-face {
+  font-family: "Atkinson Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 95.42%;
+  ascent-override: 103.12%;
+  descent-override: 33.12%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-signal-deep) var(--color-void);
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    /* The thin-line diagonal grid. Server-rendered and static; the WebGL shader replaces it on capable devices. */
+    background: var(--color-void) url("/media/grid.svg") top center / 100% auto repeat-y;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* The WebGL grid draws behind the page; body must be see-through for it. */
+  html.has-shader body {
+    background: transparent;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9em;
+    height: 1.7em;
+    padding: 0 0.45em;
+    border: 1px solid var(--color-rule);
+    border-bottom-width: 3px;
+    background: var(--color-panel);
+    color: var(--color-phosphor);
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    line-height: 1;
+  }
+}
+
+@layer components {
+  /* Page gutter shared by header, main and footer. */
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--page-pad);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--page-pad);
+    top: -10rem;
+    z-index: 50;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-signal);
+    color: var(--color-void);
+  }
+  .skip-link:focus-visible {
+    top: 0.75rem;
+  }
+
+  /* Long-form prose (Option B body face). UI, bullets and labels stay mono. */
+  .prose-copy {
+    max-width: var(--measure);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .prose-copy > * + * {
+    margin-top: 1em;
+  }
+  .prose-copy strong {
+    color: var(--color-phosphor);
+    font-weight: 700;
+  }
+
+  /* Mono bullet lists use a terminal ">" marker. */
+  .term-list {
+    display: grid;
+    gap: 0.6rem;
+    max-width: var(--measure);
+  }
+  .term-list > li {
+    position: relative;
+    padding-left: 2ch;
+  }
+  .term-list > li::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: var(--color-signal);
+  }
+  .term-list .term-list {
+    margin-top: 0.6rem;
+  }
+  .term-list .term-list > li::before {
+    content: "-";
+    color: var(--color-dim);
+  }
+  ol.term-list {
+    counter-reset: term var(--start, 0);
+  }
+  ol.term-list > li {
+    counter-increment: term;
+    padding-left: 3ch;
+  }
+  ol.term-list > li::before {
+    content: counter(term) ".";
+  }
+
+  .text-link {
+    color: var(--color-signal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color var(--dur-1) var(--ease-snap);
+  }
+  .text-link:hover {
+    color: var(--color-phosphor);
+  }
+
+  /* The selected-item frame: a 1px signal border with the bottom-right corner cut off. */
+  .chamfer {
+    --c: var(--chamfer);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+  }
+
+  /* Game-menu button prompt: [kbd] label. */
+  .prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-panel);
+    color: var(--color-phosphor);
+    font-size: var(--text-sm);
+    transition:
+      border-color var(--dur-1) var(--ease-snap),
+      color var(--dur-1) var(--ease-snap),
+      background-color var(--dur-1) var(--ease-snap);
+  }
+  .prompt:hover {
+    border-color: var(--color-signal);
+  }
+  .prompt:active {
+    background: var(--color-signal);
+    color: var(--color-void);
+  }
+  .prompt--plain {
+    padding-left: 0.9rem;
+  }
+
+  /* Terminal type-on for display titles. CSS only, so it runs on first paint with no JS flash. */
+  .type-on {
+    animation: type-on var(--dur-4) steps(16, end) both;
+  }
+
+  .logo-glow {
+    filter: var(--glow);
+    animation: power-on 600ms linear both;
+  }
+
+  .cursor-blink {
+    animation: blink 1s steps(1, end) 4;
+  }
+}
+
+@keyframes type-on {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* A CRT-style power-on: stepped flicker, then the steady glow. */
+@keyframes power-on {
+  0% {
+    opacity: 0;
+    filter: none;
+  }
+  18% {
+    opacity: 1;
+    filter: none;
+  }
+  26% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+    filter: var(--glow);
+  }
+  52% {
+    opacity: 0.55;
+  }
+  64%,
+  100% {
+    opacity: 1;
+    filter: var(--glow);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
