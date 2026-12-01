@@ -19,3 +19,97 @@ body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.economia-map-marker {
+  background: transparent;
+  border: 0;
+}
+
+.economia-map-marker span {
+  display: block;
+  border: 2px solid #ffffff;
+  border-radius: 9999px;
+  background: #525252;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+  position: relative;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  animation: economia-marker-breathe 2.8s ease-in-out infinite;
+}
+
+.economia-map-marker span::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: inherit;
+  opacity: 0;
+  animation: economia-marker-ping 2.8s ease-out infinite;
+}
+
+.economia-map-marker span:hover {
+  transform: scale(1.18);
+}
+
+.economia-map-marker-pilot span {
+  border-color: #171717;
+  background: #ffffff;
+  box-shadow: 0 0 0 5px rgba(15, 23, 42, 0.09), 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.economia-map-marker-active span {
+  border-color: #171717;
+  background: #171717;
+  box-shadow: 0 0 0 8px rgba(15, 23, 42, 0.12), 0 14px 34px rgba(15, 23, 42, 0.24);
+  animation-duration: 1.4s;
+}
+
+.economia-map-marker-active span::after {
+  border-color: rgba(15, 23, 42, 0.36);
+  animation-duration: 1.4s;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #e5e5e5 !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+}
+
+.leaflet-control-zoom a {
+  color: #171717 !important;
+}
+
+.leaflet-control-attribution {
+  color: #737373 !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(10px);
+}
+
+@keyframes economia-marker-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes economia-marker-ping {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+
+  40% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
