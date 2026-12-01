@@ -67,11 +67,21 @@ void main() {
 `;
 
 export default function GridShader() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const host = hostRef.current;
+    if (!host) return;
+
+    // A fresh canvas per mount: a canvas whose context was released can't be drawn into again
+    // (React mounts effects twice in development, and the layer can remount).
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "display:block;width:100%;height:100%";
+    host.appendChild(canvas);
+    const teardown = () => {
+      document.documentElement.classList.remove("has-shader");
+      canvas.remove();
+    };
 
     let renderer: Renderer;
     try {
@@ -85,6 +95,7 @@ export default function GridShader() {
         powerPreference: "low-power",
       });
     } catch {
+      teardown();
       return; // no WebGL: the static SVG grid stays
     }
     const gl = renderer.gl;
@@ -100,15 +111,20 @@ export default function GridShader() {
       uLines: { value: LINES.map((l) => [...l]) },
     };
     const program = new Program(gl, { vertex, fragment, uniforms, transparent: true });
+    if (gl.isContextLost() || !gl.getProgramParameter(program.program, gl.LINK_STATUS)) {
+      teardown();
+      return; // shader didn't compile: keep the static grid rather than throw every frame
+    }
     const mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
 
     let glowTarget = 0;
     let frame = 0;
     let paused = false;
+    let lost = false;
 
     const render = () => {
       frame = 0;
-      if (paused || document.hidden) return;
+      if (paused || lost || document.hidden) return;
       const g = uniforms.uGlow.value;
       uniforms.uGlow.value = g + (glowTarget - g) * 0.2;
       uniforms.uScroll.value = window.scrollY * 0.85 * dpr;
@@ -144,6 +160,14 @@ export default function GridShader() {
       }
     };
 
+    // If the GPU drops the context, fall back to the static grid instead of erroring.
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      lost = true;
+      document.documentElement.classList.remove("has-shader");
+    };
+    canvas.addEventListener("webglcontextlost", onLost);
+
     resize();
     document.documentElement.classList.add("has-shader");
     window.addEventListener("resize", resize);
@@ -155,7 +179,7 @@ export default function GridShader() {
 
     return () => {
       cancelAnimationFrame(frame);
-      document.documentElement.classList.remove("has-shader");
+      canvas.removeEventListener("webglcontextlost", onLost);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", request);
       window.removeEventListener("pointermove", onPointer);
@@ -163,14 +187,9 @@ export default function GridShader() {
       document.removeEventListener("visibilitychange", request);
       window.removeEventListener("jols:toy", onToy);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
+      teardown();
     };
   }, []);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
-    />
-  );
+  return <div ref={hostRef} aria-hidden className="pointer-events-none fixed inset-0 -z-10" />;
 }

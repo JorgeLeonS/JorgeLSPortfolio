@@ -81,8 +81,12 @@ export default function MotionLayer() {
           const split = isList
             ? null
             : SplitText.create(el, { type: "lines", linesClass: "print-line", aria: "none" });
-          const lines = (split ? split.lines : Array.from(el.children)) as HTMLElement[];
-          if (split) cleanups.push(() => split.revert());
+          // Copy: split.revert() empties split.lines.
+          const lines = [...(split ? split.lines : el.children)] as HTMLElement[];
+          if (!lines.length) {
+            split?.revert();
+            return;
+          }
           gsap.set(lines, { autoAlpha: 0 });
           const each = Math.min(0.09, 0.5 / Math.max(lines.length, 1));
           const st = ScrollTrigger.create({
@@ -95,6 +99,7 @@ export default function MotionLayer() {
           cleanups.push(() => {
             st.kill();
             gsap.set(lines, { clearProps: "opacity,visibility" });
+            split?.revert();
           });
         });
 
