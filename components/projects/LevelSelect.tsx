@@ -57,12 +57,15 @@ export function LevelSelect({ items }: { items: LevelItem[] }) {
     if (desktop && menu && item) void scramble(nameRefs.current[active] ?? null, item.title);
   }, [active, desktop, menu, items]);
 
+  // Centre card i in the track. Measured with rects: offsetLeft is relative to the wrong box here.
   const scrollTrackTo = (i: number) => {
     const track = listRef.current;
     const li = track?.children[i] as HTMLElement | undefined;
     if (!track || !li) return;
+    const t = track.getBoundingClientRect();
+    const r = li.getBoundingClientRect();
     track.scrollTo({
-      left: li.offsetLeft - (track.clientWidth - li.clientWidth) / 2,
+      left: track.scrollLeft + (r.left - t.left) - (t.width - r.width) / 2,
       behavior: reduced ? "auto" : "smooth",
     });
   };
@@ -97,12 +100,13 @@ export function LevelSelect({ items }: { items: LevelItem[] }) {
     scrollFrame.current = requestAnimationFrame(() => {
       const track = listRef.current;
       if (!track) return;
-      const centre = track.scrollLeft + track.clientWidth / 2;
+      const t = track.getBoundingClientRect();
+      const centre = t.left + t.width / 2;
       let best = 0;
       let bestDist = Infinity;
       Array.from(track.children).forEach((child, i) => {
-        const el = child as HTMLElement;
-        const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - centre);
+        const r = child.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - centre);
         if (d < bestDist) {
           bestDist = d;
           best = i;

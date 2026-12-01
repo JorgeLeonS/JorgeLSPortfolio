@@ -17,10 +17,12 @@
   animation: prompt-in var(--dur-3) var(--ease-snap) both;
 }
 
-/* Desktop: bottom-left, under the level list, clear of the selected level. */
+/* Desktop: in the empty space under the level list, clear of the selected level and the
+   Grid view toggle at the bottom of that column. */
 @media (min-width: 64rem) {
   .prompt {
     left: var(--page-pad);
+    bottom: 5.75rem;
     translate: none;
   }
 }

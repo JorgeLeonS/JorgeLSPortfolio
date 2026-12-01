@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LevelSelect, type LevelItem } from "@/components/projects/LevelSelect";
 import { PokToy } from "@/components/unity/PokToy";
 import { projects } from "@/content/projects";
@@ -17,31 +18,7 @@ export default function HomePage() {
 
   return (
     <div className="shell">
-      <section
-        aria-labelledby="intro-name"
-        className="grid gap-4 pt-6 pb-8 sm:pt-10 sm:pb-12 lg:grid-cols-[minmax(0,auto)_minmax(20rem,1fr)] lg:items-end lg:gap-14"
-      >
-        <h1
-          id="intro-name"
-          className="type-on font-display text-[clamp(3rem,8vw,5.25rem)] leading-[0.86] text-phosphor"
-        >
-          {site.name}
-        </h1>
-        <div className="grid max-w-[58ch] gap-3 lg:pb-1.5">
-          <p className="text-base text-text sm:text-md">
-            {site.tagline} {site.intro}
-          </p>
-          <p className="flex items-center gap-2.5 text-sm text-dim">
-            <span
-              aria-hidden
-              className="size-2 shrink-0 bg-signal shadow-[0_0_8px_var(--color-signal)]"
-            />
-            {site.availability}
-          </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="projects-heading">
+      <section aria-labelledby="projects-heading" className="pt-8 sm:pt-14 lg:pt-16">
         <h2 id="projects-heading" className="sr-only">
           Projects
         </h2>
@@ -65,6 +42,42 @@ export default function HomePage() {
           <PokToy />
         </section>
       )}
+
+      {/* Who's behind the projects: below the level select, so the menu gets the first screen. */}
+      <section
+        aria-labelledby="intro-name"
+        className="mt-24 grid gap-6 border-t border-rule pt-12 sm:mt-32 lg:grid-cols-[minmax(0,auto)_minmax(20rem,1fr)] lg:items-end lg:gap-14"
+      >
+        <h1
+          id="intro-name"
+          data-decode
+          className="font-display text-[clamp(3rem,8vw,5.25rem)] leading-[0.95] text-phosphor"
+        >
+          {site.name}
+        </h1>
+        <div className="grid max-w-[58ch] gap-4 lg:pb-1.5">
+          <p className="text-base text-text sm:text-md">
+            {site.tagline} {site.intro}
+          </p>
+          <p className="flex items-center gap-2.5 text-sm text-dim">
+            <span
+              aria-hidden
+              className="size-2 shrink-0 bg-signal shadow-[0_0_8px_var(--color-signal)]"
+            />
+            {site.availability}
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Link href="/me" className="prompt prompt--plain">
+              More about me
+            </Link>
+            <a href={site.cv} download className="prompt">
+              <kbd aria-hidden>↓</kbd>
+              Download CV
+              <span className="sr-only"> (PDF)</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

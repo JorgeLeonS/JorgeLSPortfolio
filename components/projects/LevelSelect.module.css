@@ -7,17 +7,20 @@
 
 .root {
   position: relative;
+  container-type: inline-size;
 }
 
+/* Mobile track: full-bleed, and padded so every card (first and last included) can sit dead centre. */
 .list {
+  --track-w: calc(100cqi + 2 * var(--page-pad));
+  --card-w: min(calc(var(--track-w) * 0.84), 34rem);
   display: flex;
   gap: 1rem;
   margin-inline: calc(-1 * var(--page-pad));
-  padding: 0.25rem var(--page-pad) 0.5rem;
+  padding: 0.25rem calc((var(--track-w) - var(--card-w)) / 2) 0.5rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--page-pad);
   scrollbar-width: none;
 }
 .list::-webkit-scrollbar {
@@ -25,14 +28,23 @@
 }
 
 .item {
-  flex: 0 0 min(86%, 34rem);
+  flex: 0 0 var(--card-w);
   scroll-snap-align: center;
+  scroll-snap-stop: always;
   display: flex;
   flex-direction: column;
 }
-/* Cards beside the selected one dim their art only; text keeps full contrast. */
+/* Cards beside the selected one: art dims, stats fade out (only their edges peek in anyway). */
 .item:not([data-active]) .art {
   opacity: 0.4;
+}
+.meta,
+.year {
+  transition: opacity var(--dur-2) var(--ease-snap);
+}
+.item:not([data-active]) .meta,
+.item:not([data-active]) .year {
+  opacity: 0;
 }
 
 /* On mobile the detail wrapper dissolves so art, title and stats can be ordered as a card. */
@@ -129,7 +141,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
   margin-top: 1.25rem;
 }
@@ -206,12 +218,21 @@
 /* Desktop menu -------------------------------------------------------------- */
 
 @media (min-width: 64rem) {
-  .list {
+  /* The controls share the list's grid cell and sit at the bottom of the list column. */
+  .root {
     --list-w: 21rem;
+    --stage-gap: clamp(2.5rem, 4vw, 4.5rem);
+    display: grid;
+    grid-template-columns: var(--list-w) minmax(0, 1fr);
+    column-gap: var(--stage-gap);
+  }
+  .list {
+    grid-column: 1 / -1;
+    grid-row: 1;
     display: grid;
     grid-template-columns: var(--list-w) minmax(0, 1fr);
     grid-template-rows: repeat(var(--count), auto) 1fr;
-    column-gap: clamp(2.5rem, 4vw, 4.5rem);
+    column-gap: var(--stage-gap);
     margin: 0;
     padding: 0;
     overflow: visible;
@@ -226,7 +247,9 @@
     grid-template-rows: subgrid;
     pointer-events: none;
   }
-  .item:not([data-active]) .art {
+  .item:not([data-active]) .art,
+  .item:not([data-active]) .meta,
+  .item:not([data-active]) .year {
     opacity: 1;
   }
 
@@ -270,7 +293,7 @@
     grid-row: 1 / -1;
     align-self: start;
     /* Keep art + name + role inside a laptop viewport. */
-    max-width: max(36rem, calc((100svh - 28rem) * 16 / 9));
+    max-width: max(36rem, calc((100svh - 21rem) * 16 / 9));
     visibility: hidden;
     pointer-events: auto;
   }
@@ -297,7 +320,6 @@
     line-height: 0.9;
     color: var(--color-phosphor);
     white-space: nowrap;
-    overflow: hidden;
   }
   .role {
     margin-top: 0.4rem;
@@ -323,7 +345,11 @@
     display: none;
   }
   .controls {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
     justify-content: flex-start;
+    margin: 0 0 0.5rem;
   }
 }
 
@@ -345,7 +371,9 @@
   flex-direction: column;
   pointer-events: auto;
 }
-:global(html[data-view="grid"]) .list .item .art {
+:global(html[data-view="grid"]) .list .item .art,
+:global(html[data-view="grid"]) .list .item .meta,
+:global(html[data-view="grid"]) .list .item .year {
   opacity: 1;
 }
 :global(html[data-view="grid"]) .list .detail {
@@ -375,6 +403,12 @@
 :global(html[data-view="grid"]) .list .meta {
   margin-top: 0.4rem;
   padding-left: calc(7ch * 0.75 + 1.25ch);
+}
+:global(html[data-view="grid"]) .root {
+  display: block;
+}
+:global(html[data-view="grid"]) .controls {
+  margin-top: 1.25rem;
 }
 :global(html[data-view="grid"]) .list .bigName,
 :global(html[data-view="grid"]) .list .promptRow,

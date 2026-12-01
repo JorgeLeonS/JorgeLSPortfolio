@@ -196,8 +196,9 @@
   }
 
   /* Terminal type-on for display titles. CSS only, so it runs on first paint with no JS flash. */
+  /* "backwards": no clip-path is left behind once it finishes, so descenders (g, y, p) never get cut. */
   .type-on {
-    animation: type-on var(--dur-4) steps(16, end) both;
+    animation: type-on var(--dur-4) steps(16, end) backwards;
   }
 
   .logo-glow {
@@ -212,10 +213,10 @@
 
 @keyframes type-on {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-0.35em 100% -0.35em -0.1em);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-0.35em -0.1em -0.35em -0.1em);
   }
 }
 
