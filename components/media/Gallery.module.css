@@ -1,0 +1,70 @@
+.root {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .slide {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 2.5rem;
+  }
+}
+
+.media {
+  border: 1px solid var(--color-rule);
+}
+
+.caption {
+  color: var(--color-text);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-rule);
+  background: var(--color-panel);
+  color: var(--color-phosphor);
+  transition: border-color var(--dur-1) var(--ease-snap);
+}
+.step:hover {
+  border-color: var(--color-signal);
+}
+.step:active {
+  background: var(--color-signal);
+  color: var(--color-void);
+}
+
+.count {
+  min-width: 6ch;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-dim);
+  font-variant-numeric: tabular-nums;
+}
