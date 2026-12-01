@@ -6,11 +6,12 @@ import sharp from "sharp";
 /** Shared Open Graph / Twitter card renderer (build time only). */
 export const OG_SIZE = { width: 1200, height: 630 };
 
-/** Local key art is always public/media/<slug>/key-art.png; POK's comes from Steam. */
+/** Local key art lives at public/media/<slug>/key-art.<ext>; remote art is fetched. */
 async function keyArtUri(slug: string, src: string) {
+  const ext = path.extname(src).slice(1) || "png";
   const input = src.startsWith("http")
     ? Buffer.from(await (await fetch(src)).arrayBuffer())
-    : await readFile(path.join(process.cwd(), "public/media", slug, "key-art.png"));
+    : await readFile(path.join(process.cwd(), "public/media", slug, `key-art.${ext}`));
   const meta = await sharp(input).metadata();
   const square = Math.abs((meta.width ?? 16) / (meta.height ?? 9) - 16 / 9) > 0.3;
   const jpg = await sharp(input)

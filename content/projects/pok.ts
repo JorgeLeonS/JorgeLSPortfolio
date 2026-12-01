@@ -1,14 +1,14 @@
-import { remoteImage } from "@/lib/media";
+import { image, remoteImage } from "@/lib/media";
 import type { Project } from "../types";
 
-// Store art from the POK Steam page. Swap for local key art (public/media/pok/) when it's ready.
+// Gameplay screenshots from the POK Steam page.
 const STEAM = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4513280";
 const shot = (hash: string, alt: string) =>
   remoteImage(`${STEAM}/${hash}/ss_${hash}.1920x1080.jpg`, alt, 1920, 1080);
 
-const keyArt = shot(
-  "4bd6a071713ce60708467ccb8764ba44c504c1f6",
-  "Two POK players at the edge of a turquoise ball court, facing a stepped temple on an island across the water.",
+const keyArt = image(
+  "/media/pok/key-art.webp",
+  "POK key art: a ballplayer leaps across the stone court while her rival sits by the ball, a giant skull-masked god looming over them, with the green POK logo in the corner.",
 );
 
 export const pok: Project = {
@@ -65,6 +65,13 @@ export const pok: Project = {
           type: "gallery",
           label: "POK screenshots",
           items: [
+            {
+              media: shot(
+                "4bd6a071713ce60708467ccb8764ba44c504c1f6",
+                "Two POK players at the edge of a turquoise ball court, facing a stepped temple on an island across the water.",
+              ),
+              caption: "The temple court.",
+            },
             {
               media: shot(
                 "230cb48fbb76b2b175332d6905908f91537c45e1",
