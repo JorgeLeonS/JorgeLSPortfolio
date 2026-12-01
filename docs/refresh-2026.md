@@ -1,6 +1,6 @@
 # jols.dev refresh 2026: repo report, design brief, plan
 
-Status: **waiting for Jorge's OK**. Nothing has been implemented. The only change so far is this file, on branch `refresh-2026`, uncommitted.
+Status: **approved and implemented** on branch `refresh-2026` (option B body font). The POK toy is wired up behind a flag until the Unity build is ready; see `docs/pok-toy.md`.
 
 ---
 
