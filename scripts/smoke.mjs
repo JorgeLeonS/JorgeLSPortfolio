@@ -13,7 +13,15 @@ const browser = await chromium.launch();
 const errors = [];
 const watch = (page) => {
   page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
-  page.on("console", (m) => m.type() === "error" && errors.push(`${page.url()}: ${m.text()}`));
+  page.on("console", (m) => {
+    const t = m.text();
+    // Headless Chrome's software GL prints driver notices; they aren't from the site.
+    if (
+      (m.type() === "error" || (m.type() === "warning" && /GSAP|React|Next/.test(t))) &&
+      !/GL Driver/.test(t)
+    )
+      errors.push(`${page.url()}: ${t}`);
+  });
 };
 
 // Desktop: keyboard menu, wrap-around, grid view persistence, tutorial once, Esc back.
@@ -97,7 +105,7 @@ const watch = (page) => {
   await ctx2.close();
 }
 
-// Mobile: swipe track changes the selection.
+// Mobile: swipe and buttons change the selection, and the selected card always ends up centred.
 {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -108,13 +116,67 @@ const watch = (page) => {
   const page = await ctx.newPage();
   watch(page);
   await page.goto(base + "/", { waitUntil: "networkidle" });
+  const selected = () =>
+    page.evaluate(() => {
+      const track = document.querySelector("ol");
+      const li = track.querySelector("li[data-active]");
+      const t = track.getBoundingClientRect();
+      const r = li.getBoundingClientRect();
+      return {
+        href: li.querySelector("a").getAttribute("href"),
+        off: Math.round(r.left + r.width / 2 - (t.left + t.width / 2)),
+      };
+    });
   await page
     .locator("ol")
     .first()
-    .evaluate((el) => el.scrollTo({ left: el.clientWidth * 0.86 + 16 }));
-  await page.waitForTimeout(600);
-  const active = await page.locator("li[data-active] a").first().getAttribute("href");
-  check("mobile swipe moves the selection", active === "/projects/shadow-chambers", active);
+    .evaluate((el) => el.scrollBy({ left: 180 }));
+  await page.waitForTimeout(900);
+  let s = await selected();
+  check("mobile swipe moves the selection", s.href === "/projects/shadow-chambers", s.href);
+  check("swiped card is centred", Math.abs(s.off) <= 1, `${s.off}px`);
+  await page.getByRole("button", { name: "Show Other Projects" }).click();
+  await page.waitForTimeout(900);
+  s = await selected();
+  check(
+    "last card can be centred",
+    s.href === "/projects/other-projects" && Math.abs(s.off) <= 1,
+    `${s.href} ${s.off}px`,
+  );
+  await page.getByRole("button", { name: "Next project" }).click();
+  await page.waitForTimeout(900);
+  s = await selected();
+  check(
+    "next wraps to the first card, centred",
+    s.href === "/projects/pok" && Math.abs(s.off) <= 1,
+    `${s.href} ${s.off}px`,
+  );
+  await ctx.close();
+}
+
+// Client-side navigation: no errors while moving between pages with effects running.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  watch(page);
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.mouse.move(700, 500);
+  await page.waitForTimeout(3000);
+  const steps = [
+    () => page.locator("ol a[href='/projects/shadow-chambers']").first().click(),
+    () => page.getByRole("link", { name: /Back to projects/ }).click(),
+    () => page.getByRole("link", { name: "Me", exact: true }).click(),
+    () => page.getByRole("link", { name: "Projects", exact: true }).click(),
+    () => page.goBack(),
+    () => page.goForward(),
+  ];
+  for (const step of steps) {
+    await step();
+    await page.waitForTimeout(1200);
+    await page.mouse.wheel(0, 1500);
+    await page.waitForTimeout(600);
+  }
+  check("client-side navigation runs clean", true);
   await ctx.close();
 }
 
