@@ -1,0 +1,71 @@
+/*
+ * Design tokens: the single source of truth for color, type, spacing, easing and duration.
+ * Tailwind utilities are generated from @theme (its default palette, radii and shadows are
+ * switched off on purpose); component CSS and the motion code read the same custom properties.
+ */
+
+@theme {
+  --color-*: initial;
+  --color-void: #080a09; /* page background */
+  --color-panel: #0d1210; /* HUD, stat sheet, menu panels */
+  --color-text: #d6dbd8; /* body text, 14.2:1 on void */
+  --color-dim: #8b958f; /* secondary text, 6.4:1 on void */
+  --color-signal: #4ade80; /* the only accent, 11.4:1 on void */
+  --color-phosphor: #dcfce7; /* logo face, display headings */
+  --color-signal-deep: #166534; /* fills and tracks only, never text */
+  --color-rule: rgb(74 222 128 / 0.18); /* 1px borders */
+  --color-grid: rgb(255 255 255 / 0.05); /* background line grid */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-md: 1.125rem;
+  --text-md--line-height: 1.6;
+  --text-lg: 1.5rem;
+  --text-lg--line-height: 1.2;
+  --text-xl: 2.25rem;
+  --text-xl--line-height: 1;
+  --text-2xl: 3.75rem;
+  --text-2xl--line-height: 0.92;
+  --text-3xl: 6rem;
+  --text-3xl--line-height: 0.88;
+  --text-display: clamp(3.25rem, 9vw, 8rem);
+  --text-display--line-height: 0.86;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --animate-*: initial;
+
+  --ease-*: initial;
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-*: initial;
+  --font-display: var(--font-terminal), "Courier New", monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-body: var(--font-atkinson), var(--font-jetbrains), sans-serif;
+}
+
+:root {
+  /* Motion scale. One easing (--ease-snap) plus steps() for terminal effects. Nothing over 600ms. */
+  --dur-1: 90ms; /* press, focus */
+  --dur-2: 160ms; /* cursor moves to another level */
+  --dur-3: 280ms; /* panel or route change */
+  --dur-4: 480ms; /* heading decode / type-on */
+
+  --chamfer: 12px; /* the cut corner that marks "selected" */
+  --measure: 68ch;
+  --page-pad: clamp(1.25rem, 4vw, 4rem);
+  --glow: drop-shadow(0 0 5px rgb(74 222 128 / 0.5)) drop-shadow(0 0 18px rgb(74 222 128 / 0.22));
+}

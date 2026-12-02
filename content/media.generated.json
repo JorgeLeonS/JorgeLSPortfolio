@@ -1,0 +1,360 @@
+{
+  "/media/chronostrike/key-art.png": {
+    "type": "image",
+    "width": 1435,
+    "height": 811,
+    "bytes": 1221733
+  },
+  "/media/chronostrike/laser-audio-tracker": {
+    "type": "loop",
+    "width": 800,
+    "height": 450,
+    "mp4": "/media/chronostrike/laser-audio-tracker.mp4",
+    "webm": "/media/chronostrike/laser-audio-tracker.webm",
+    "poster": "/media/chronostrike/laser-audio-tracker.poster.webp",
+    "fallback": "/media/chronostrike/laser-audio-tracker.anim.webp",
+    "bytes": 957986
+  },
+  "/media/chronostrike/logo.png": {
+    "type": "image",
+    "width": 4000,
+    "height": 500,
+    "bytes": 241854
+  },
+  "/media/chronostrike/other-highlights": {
+    "type": "loop",
+    "width": 800,
+    "height": 450,
+    "mp4": "/media/chronostrike/other-highlights.mp4",
+    "webm": "/media/chronostrike/other-highlights.webm",
+    "poster": "/media/chronostrike/other-highlights.poster.webp",
+    "fallback": "/media/chronostrike/other-highlights.anim.webp",
+    "bytes": 832797
+  },
+  "/media/chronostrike/spidey-sense": {
+    "type": "loop",
+    "width": 800,
+    "height": 450,
+    "mp4": "/media/chronostrike/spidey-sense.mp4",
+    "webm": "/media/chronostrike/spidey-sense.webm",
+    "poster": "/media/chronostrike/spidey-sense.poster.webp",
+    "fallback": "/media/chronostrike/spidey-sense.anim.webp",
+    "bytes": 555542
+  },
+  "/media/cyber-attack/alignment-puzzle": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/cyber-attack/alignment-puzzle.mp4",
+    "webm": "/media/cyber-attack/alignment-puzzle.webm",
+    "poster": "/media/cyber-attack/alignment-puzzle.poster.webp",
+    "fallback": "/media/cyber-attack/alignment-puzzle.anim.webp",
+    "bytes": 1121980
+  },
+  "/media/cyber-attack/key-art.png": {
+    "type": "image",
+    "width": 2685,
+    "height": 1398,
+    "bytes": 1793227
+  },
+  "/media/cyber-attack/logo.png": {
+    "type": "image",
+    "width": 800,
+    "height": 200,
+    "bytes": 26553
+  },
+  "/media/cyber-attack/memory-puzzle": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/cyber-attack/memory-puzzle.mp4",
+    "webm": "/media/cyber-attack/memory-puzzle.webm",
+    "poster": "/media/cyber-attack/memory-puzzle.poster.webp",
+    "fallback": "/media/cyber-attack/memory-puzzle.anim.webp",
+    "bytes": 887643
+  },
+  "/media/cyber-attack/robots-action": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/cyber-attack/robots-action.mp4",
+    "webm": "/media/cyber-attack/robots-action.webm",
+    "poster": "/media/cyber-attack/robots-action.poster.webp",
+    "fallback": "/media/cyber-attack/robots-action.anim.webp",
+    "bytes": 1045941
+  },
+  "/media/cyber-attack/robots-gun": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/cyber-attack/robots-gun.mp4",
+    "webm": "/media/cyber-attack/robots-gun.webm",
+    "poster": "/media/cyber-attack/robots-gun.poster.webp",
+    "fallback": "/media/cyber-attack/robots-gun.anim.webp",
+    "bytes": 1052540
+  },
+  "/media/grid.svg": {
+    "type": "image",
+    "width": 1000,
+    "height": 500,
+    "bytes": 839
+  },
+  "/media/logo.png": {
+    "type": "image",
+    "width": 800,
+    "height": 150,
+    "bytes": 14474
+  },
+  "/media/other-projects/bow-platformer": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/other-projects/bow-platformer.mp4",
+    "webm": "/media/other-projects/bow-platformer.webm",
+    "poster": "/media/other-projects/bow-platformer.poster.webp",
+    "fallback": "/media/other-projects/bow-platformer.anim.webp",
+    "bytes": 285818
+  },
+  "/media/other-projects/cadena-perpetua": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/other-projects/cadena-perpetua.mp4",
+    "webm": "/media/other-projects/cadena-perpetua.webm",
+    "poster": "/media/other-projects/cadena-perpetua.poster.webp",
+    "fallback": "/media/other-projects/cadena-perpetua.anim.webp",
+    "bytes": 379249
+  },
+  "/media/other-projects/escape-velocity": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/other-projects/escape-velocity.mp4",
+    "webm": "/media/other-projects/escape-velocity.webm",
+    "poster": "/media/other-projects/escape-velocity.poster.webp",
+    "fallback": "/media/other-projects/escape-velocity.anim.webp",
+    "bytes": 211650
+  },
+  "/media/other-projects/geometry-guars": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/other-projects/geometry-guars.mp4",
+    "webm": "/media/other-projects/geometry-guars.webm",
+    "poster": "/media/other-projects/geometry-guars.poster.webp",
+    "fallback": "/media/other-projects/geometry-guars.anim.webp",
+    "bytes": 938617
+  },
+  "/media/other-projects/key-art.png": {
+    "type": "image",
+    "width": 500,
+    "height": 500,
+    "bytes": 311400
+  },
+  "/media/other-projects/pon-tu-semilla-1.png": {
+    "type": "image",
+    "width": 513,
+    "height": 452,
+    "bytes": 338111
+  },
+  "/media/other-projects/pon-tu-semilla-2.png": {
+    "type": "image",
+    "width": 662,
+    "height": 453,
+    "bytes": 443656
+  },
+  "/media/other-projects/pon-tu-semilla-3.png": {
+    "type": "image",
+    "width": 770,
+    "height": 451,
+    "bytes": 404068
+  },
+  "/media/other-projects/star-wolf-1.png": {
+    "type": "image",
+    "width": 1024,
+    "height": 768,
+    "bytes": 1198815
+  },
+  "/media/other-projects/star-wolf-2.png": {
+    "type": "image",
+    "width": 1041,
+    "height": 450,
+    "bytes": 941370
+  },
+  "/media/other-projects/star-wolf-3.png": {
+    "type": "image",
+    "width": 1043,
+    "height": 453,
+    "bytes": 720121
+  },
+  "/media/pok/key-art.webp": {
+    "type": "image",
+    "width": 2000,
+    "height": 1125,
+    "bytes": 503584
+  },
+  "/media/shadow-chambers/ai-tools.png": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 364333
+  },
+  "/media/shadow-chambers/debug-menu-editor.png": {
+    "type": "image",
+    "width": 789,
+    "height": 915,
+    "bytes": 84971
+  },
+  "/media/shadow-chambers/image-creator-editor.png": {
+    "type": "image",
+    "width": 803,
+    "height": 687,
+    "bytes": 55467
+  },
+  "/media/shadow-chambers/key-art.png": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 1161054
+  },
+  "/media/shadow-chambers/logo.png": {
+    "type": "image",
+    "width": 2353,
+    "height": 228,
+    "bytes": 38463
+  },
+  "/media/shadow-chambers/painting-puzzle-editor.png": {
+    "type": "image",
+    "width": 432,
+    "height": 603,
+    "bytes": 140056
+  },
+  "/media/shadow-chambers/spatial-puzzle": {
+    "type": "loop",
+    "width": 960,
+    "height": 540,
+    "mp4": "/media/shadow-chambers/spatial-puzzle.mp4",
+    "webm": "/media/shadow-chambers/spatial-puzzle.webm",
+    "poster": "/media/shadow-chambers/spatial-puzzle.poster.webp",
+    "fallback": "/media/shadow-chambers/spatial-puzzle.anim.webp",
+    "bytes": 1268442
+  },
+  "/media/shadow-chambers/spatial-puzzle-editor.png": {
+    "type": "image",
+    "width": 568,
+    "height": 577,
+    "bytes": 128346
+  },
+  "/media/shadow-chambers/ui": {
+    "type": "loop",
+    "width": 800,
+    "height": 450,
+    "mp4": "/media/shadow-chambers/ui.mp4",
+    "webm": "/media/shadow-chambers/ui.webm",
+    "poster": "/media/shadow-chambers/ui.poster.webp",
+    "fallback": "/media/shadow-chambers/ui.anim.webp",
+    "bytes": 1758768
+  },
+  "/media/shadow-chambers/vr-ik": {
+    "type": "loop",
+    "width": 960,
+    "height": 540,
+    "mp4": "/media/shadow-chambers/vr-ik.mp4",
+    "webm": "/media/shadow-chambers/vr-ik.webm",
+    "poster": "/media/shadow-chambers/vr-ik.poster.webp",
+    "fallback": "/media/shadow-chambers/vr-ik.anim.webp",
+    "bytes": 1068127
+  },
+  "/media/swarm-2/aiming-turrets": {
+    "type": "loop",
+    "width": 640,
+    "height": 360,
+    "mp4": "/media/swarm-2/aiming-turrets.mp4",
+    "webm": "/media/swarm-2/aiming-turrets.webm",
+    "poster": "/media/swarm-2/aiming-turrets.poster.webp",
+    "fallback": "/media/swarm-2/aiming-turrets.anim.webp",
+    "bytes": 3120248
+  },
+  "/media/swarm-2/key-art.png": {
+    "type": "image",
+    "width": 1436,
+    "height": 810,
+    "bytes": 2397957
+  },
+  "/media/swarm-2/laser-corridor": {
+    "type": "loop",
+    "width": 640,
+    "height": 360,
+    "mp4": "/media/swarm-2/laser-corridor.mp4",
+    "webm": "/media/swarm-2/laser-corridor.webm",
+    "poster": "/media/swarm-2/laser-corridor.poster.webp",
+    "fallback": "/media/swarm-2/laser-corridor.anim.webp",
+    "bytes": 3072453
+  },
+  "/media/swarm-2/logo.png": {
+    "type": "image",
+    "width": 800,
+    "height": 200,
+    "bytes": 39921
+  },
+  "/media/swarm-2/quest-3-and-pico.jpg": {
+    "type": "image",
+    "width": 1200,
+    "height": 675,
+    "bytes": 38868
+  },
+  "/media/swarm-2/teleporting-zoid": {
+    "type": "loop",
+    "width": 640,
+    "height": 360,
+    "mp4": "/media/swarm-2/teleporting-zoid.mp4",
+    "webm": "/media/swarm-2/teleporting-zoid.webm",
+    "poster": "/media/swarm-2/teleporting-zoid.poster.webp",
+    "fallback": "/media/swarm-2/teleporting-zoid.anim.webp",
+    "bytes": 3634543
+  },
+  "/media/visions-of-yesterday/blinds-effect": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/visions-of-yesterday/blinds-effect.mp4",
+    "webm": "/media/visions-of-yesterday/blinds-effect.webm",
+    "poster": "/media/visions-of-yesterday/blinds-effect.poster.webp",
+    "fallback": "/media/visions-of-yesterday/blinds-effect.anim.webp",
+    "bytes": 823028
+  },
+  "/media/visions-of-yesterday/character-controller.png": {
+    "type": "image",
+    "width": 747,
+    "height": 628,
+    "bytes": 57005
+  },
+  "/media/visions-of-yesterday/interactions-manager.png": {
+    "type": "image",
+    "width": 765,
+    "height": 682,
+    "bytes": 68717
+  },
+  "/media/visions-of-yesterday/key-art.png": {
+    "type": "image",
+    "width": 2301,
+    "height": 1291,
+    "bytes": 1939611
+  },
+  "/media/visions-of-yesterday/pills-effect": {
+    "type": "loop",
+    "width": 600,
+    "height": 338,
+    "mp4": "/media/visions-of-yesterday/pills-effect.mp4",
+    "webm": "/media/visions-of-yesterday/pills-effect.webm",
+    "poster": "/media/visions-of-yesterday/pills-effect.poster.webp",
+    "fallback": "/media/visions-of-yesterday/pills-effect.anim.webp",
+    "bytes": 484746
+  },
+  "/media/visions-of-yesterday/player-controller.png": {
+    "type": "image",
+    "width": 766,
+    "height": 619,
+    "bytes": 57944
+  }
+}
