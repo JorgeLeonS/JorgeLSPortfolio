@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { type CSSProperties, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import type { MediaImage } from "@/content/types";
 import { Inline } from "@/components/ui/Inline";
@@ -45,6 +46,7 @@ export function LevelSelect({ items }: { items: LevelItem[] }) {
   const reduced = useReducedMotion();
   const view = useView();
   const menu = view === "menu";
+  const router = useRouter();
 
   const wrap = (i: number) => ((i % n) + n) % n;
 
@@ -115,6 +117,34 @@ export function LevelSelect({ items }: { items: LevelItem[] }) {
       if (best !== active) setActive(best);
     });
   };
+
+  // Game-menu keys when nothing else has focus and the menu is on screen: Enter opens the selected
+  // level (as the prompt says), ↑/↓ move the cursor. Focused links/buttons keep their own keys.
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target && target !== document.body && target !== document.documentElement) return;
+      const list = listRef.current;
+      if (!list) return;
+      const r = list.getBoundingClientRect();
+      if (r.bottom < window.innerHeight * 0.35 || r.top > window.innerHeight * 0.65) return;
+      const item = items[active];
+      if (e.key === "Enter" && item) {
+        e.preventDefault();
+        completeTutorial("open");
+        router.push(`/projects/${item.slug}`);
+      } else if (desktop && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        const next = (active + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
+        setActive(next);
+        linkRefs.current[next]?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu, desktop, active, items, n, router]);
 
   return (
     <div className={styles.root}>
