@@ -13,7 +13,8 @@
     "media": "node scripts/media.mjs",
     "icons": "node scripts/icons.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "cv": "node scripts/cv-preview.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

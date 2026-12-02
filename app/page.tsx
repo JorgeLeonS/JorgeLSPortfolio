@@ -4,6 +4,7 @@ import { PokToy } from "@/components/unity/PokToy";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { pokToy } from "@/content/toy";
+import { CvLink } from "@/components/cv/CvLink";
 
 export default function HomePage() {
   const items: LevelItem[] = projects.map((p) => ({
@@ -70,11 +71,7 @@ export default function HomePage() {
             <Link href="/me" className="prompt prompt--plain">
               More about me
             </Link>
-            <a href={site.cv} download className="prompt">
-              <kbd aria-hidden>↓</kbd>
-              Download CV
-              <span className="sr-only"> (PDF)</span>
-            </a>
+            <CvLink className="prompt prompt--plain">View CV</CvLink>
           </div>
         </div>
       </section>

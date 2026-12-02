@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { LinkIcon } from "@/components/ui/LinkIcon";
+import { CvLink } from "@/components/cv/CvLink";
 
 export function SiteFooter() {
   return (
@@ -36,13 +37,9 @@ export function SiteFooter() {
             </a>
           </li>
           <li>
-            <a
-              className="inline-flex min-h-11 items-center gap-2 text-dim hover:text-phosphor"
-              href={site.cv}
-              download
-            >
-              Download CV <span aria-hidden>↓</span>
-            </a>
+            <CvLink className="inline-flex min-h-11 items-center gap-2 text-dim hover:text-phosphor">
+              View CV
+            </CvLink>
           </li>
         </ul>
       </div>

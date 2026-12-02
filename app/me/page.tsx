@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inline } from "@/components/ui/Inline";
 import { LinkIcon } from "@/components/ui/LinkIcon";
 import { about, site, skills } from "@/content/site";
+import { CvLink } from "@/components/cv/CvLink";
 
 export const metadata: Metadata = {
   title: "About me",
@@ -68,11 +69,7 @@ export default function MePage() {
             />
             {site.availability}
           </p>
-          <a href={site.cv} download className="prompt w-fit">
-            <kbd aria-hidden>↓</kbd>
-            Download CV
-            <span className="sr-only"> (PDF)</span>
-          </a>
+          <CvLink className="prompt prompt--plain w-fit">View CV</CvLink>
           <ul className="grid gap-1 text-sm">
             <li>
               <a className={contactLinkClass} href={`mailto:${site.email}`}>
@@ -172,10 +169,7 @@ export default function MePage() {
               <kbd aria-hidden>@</kbd>
               Email me
             </a>
-            <a href={site.cv} download className="prompt">
-              <kbd aria-hidden>↓</kbd>
-              Download CV
-            </a>
+            <CvLink className="prompt prompt--plain">View CV</CvLink>
           </div>
         </section>
       </div>

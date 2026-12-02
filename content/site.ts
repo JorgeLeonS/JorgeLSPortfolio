@@ -15,7 +15,6 @@ export const site = {
   email: "jorge.leons@outlook.com",
   locality: "Mexico City",
   country: "MX",
-  cv: "/cv/Jorge-Leon-Salas-CV.pdf",
   studio: { name: "Jolsom Games", url: "https://store.steampowered.com/app/4513280/POK" },
   social: {
     linkedin: "https://www.linkedin.com/in/jorge-leon-salas/",
@@ -34,7 +33,7 @@ export const skills: { group: string; items: string[] }[] = [
     group: "Gameplay",
     items: [
       "Unity (C#), gameplay systems and game flow",
-      "Ball physics and tunable shot systems",
+      "Stylized physics and complex interactions",
       "Enemy AI: state machines, Utility AI, procedural spawning",
       "Inverse kinematics",
       "Unreal Engine 5 (Blueprints)",

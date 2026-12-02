@@ -9,6 +9,7 @@ import { site } from "@/content/site";
 import { fontVariables } from "@/lib/fonts";
 import { personJsonLd } from "@/lib/seo";
 import { viewBootScript } from "@/lib/view";
+import { CvDialog } from "@/components/cv/CvDialog";
 
 const title = `${site.name}, Unity developer & game director`;
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <CvDialog />
         <JsonLd data={personJsonLd()} />
         <Effects />
       </body>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site } from "@/content/site";
+import { CvLink } from "@/components/cv/CvLink";
 
 const ITEMS = [
   { href: "/", label: "Projects", match: (p: string) => p === "/" || p.startsWith("/projects") },
@@ -37,14 +37,9 @@ export function NavLinks() {
           );
         })}
         <li>
-          <a
-            href={site.cv}
-            download
-            className="block px-2 py-2 text-dim transition-colors duration-(--dur-1) ease-snap hover:text-phosphor sm:px-3"
-          >
-            CV <span aria-hidden>↓</span>
-            <span className="sr-only"> (PDF)</span>
-          </a>
+          <CvLink className="block px-2 py-2 text-dim transition-colors duration-(--dur-1) ease-snap hover:text-phosphor sm:px-3">
+            CV
+          </CvLink>
         </li>
       </ul>
     </nav>

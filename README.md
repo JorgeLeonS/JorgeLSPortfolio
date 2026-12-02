@@ -22,6 +22,7 @@ npm run format       # Prettier
 npm run media        # convert GIFs to video loops + regenerate the media manifest
 npm run smoke        # behavior checks against a running server (npm run build && npm start)
 npm run screenshots  # Playwright screenshots at 390 / 1440 px, normal + reduced motion
+npm run cv           # re-render the CV preview image after replacing the PDF (macOS)
 ```
 
 Node 20.9+ (CI uses Node 24).
@@ -54,7 +55,10 @@ Clips behave like GIFs but are around 90% smaller. They're muted, inline and loo
 
 ## Update the CV
 
-Replace `public/cv/Jorge-Leon-Salas-CV.pdf` (keep the file name). The old `/CV.pdf` URL redirects there.
+1. Replace `public/cv/Jorge-Leon-Salas-CV.pdf` (keep the file name). The old `/CV.pdf` URL redirects there.
+2. Run `npm run cv` (macOS) to re-render the preview image phones see in the CV viewer. If it reports new dimensions, update `preview` in `content/cv.ts`.
+
+"CV" links open a viewer modal (the PDF itself on desktop, the rendered page on phones) with a Download button, instead of downloading straight away.
 
 ## Update the Unity build (POK toy)
 
