@@ -68,6 +68,40 @@ const watch = (page) => {
   await page.keyboard.press("Escape");
   await page.waitForURL(base + "/", { timeout: 5000 }).catch(() => {});
   check("Esc backs out to the level select", page.url() === base + "/", page.url());
+
+  // Enter opens the selected level even when nothing has focus (the prompt promises it).
+  await page.locator("ol a[href='/projects/swarm-2']").first().hover();
+  await page.mouse.move(5, 5);
+  await page.evaluate(() => document.activeElement?.blur?.());
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/swarm-2/, { timeout: 5000 }).catch(() => {});
+  check(
+    "hover + Enter opens the selected level",
+    page.url().endsWith("/projects/swarm-2"),
+    page.url(),
+  );
+
+  // CV: opens a viewer instead of downloading; Esc closes it and focus returns.
+  let downloads = 0;
+  page.on("download", () => downloads++);
+  await page.goto(base + "/me", { waitUntil: "networkidle" });
+  await page.getByRole("link", { name: "CV", exact: true }).click();
+  await page.waitForTimeout(800);
+  const cvOpen = await page.locator("dialog[open]").count();
+  const dl = await page.locator("dialog[open] a[download]").getAttribute("download");
+  check(
+    "CV opens a viewer, not a download",
+    cvOpen === 1 && downloads === 0 && dl === "Jorge-Leon-Salas-CV.pdf",
+    `${cvOpen} open, ${downloads} downloads`,
+  );
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  const focusBack = await page.evaluate(() => document.activeElement?.textContent?.trim());
+  check(
+    "Esc closes the CV viewer and returns focus",
+    (await page.locator("dialog[open]").count()) === 0 && focusBack === "CV",
+    focusBack,
+  );
   await ctx.close();
 }
 
